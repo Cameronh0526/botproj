@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Screen Reader</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 0;
+    }
+    
+    .container {
+      background: white;
+      margin: 0;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    .content {
+      padding: 20px;
+    }
+    
+    .button {
+      width: 100%;
+      padding: 15px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .button:active {
+      transform: translateY(0);
+    }
+    
+    .button-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    
+    .button-secondary:hover {
+      background: #e0e0e0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .icon {
+      font-size: 18px;
+    }
+    
+    .status {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+    
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+    
+    .shortcuts {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+    
+    .shortcuts h3 {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    
+    .shortcut {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+    
+    .shortcut-key {
+      background: #f0f0f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+    
+    .footer {
+      padding: 15px;
+      text-align: center;
+      font-size: 11px;
+      color: #999;
+      background: #f8f8f8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 AI Screen Reader</h1>
+      <p>Analyze any text with AI</p>
+    </div>
+    
+    <div class="content">
+      <button id="captureSelection" class="button">
+        <span class="icon">✂️</span>
+        <span>Capture Selection</span>
+      </button>
+      
+      <button id="captureVisible" class="button">
+        <span class="icon">📄</span>
+        <span>Capture Visible Page</span>
+      </button>
+      
+      <button id="askQuestion" class="button button-secondary">
+        <span class="icon">❓</span>
+        <span>Ask Question</span>
+      </button>
+      
+      <button id="settings" class="button button-secondary">
+        <span class="icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+      
+      <div id="status" style="display: none;"></div>
+      
+      <div class="shortcuts">
+        <h3>Keyboard Shortcuts</h3>
+        <div class="shortcut">
+          <span>Capture Selection</span>
+          <span class="shortcut-key">⌘⇧S</span>
+        </div>
+        <div class="shortcut">
+          <span>Capture Page</span>
+          <span class="shortcut-key">⌘⇧V</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      Made with ❤️ for better browsing
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
