@@ -89,7 +89,7 @@ public class OverlayService
     {
         var aiSection = aiResponse != null ? $@"
             <div class='ai-response'>
-                <h3>🤖 AI Analysis</h3>
+                <h3>AI Analysis</h3>
                 <div class='content'>{EscapeHtml(aiResponse)}</div>
             </div>
         " : "";
@@ -156,8 +156,8 @@ public class OverlayService
 </head>
 <body>
     <div class='container'>
-        <h2>📸 Screen Capture Results</h2>
-        <h3>📝 Extracted Text</h3>
+        <h2>Screen capture results</h2>
+        <h3>Extracted text</h3>
         <div class='extracted-text'>{EscapeHtml(text)}</div>
         {aiSection}
         <div class='timestamp'>Captured at {DateTime.Now:yyyy-MM-dd HH:mm:ss}</div>
@@ -286,20 +286,20 @@ public class OverlayService
     </style>
 </head>
 <body>
-    <button class='close-btn' onclick='window.close()'>✕</button>
+    <button class='close-btn' onclick='window.close()' aria-label='Close'>X</button>
     <div class='container'>
         <div class='header'>
-            <h1>🤖 Screen Reader AI</h1>
+            <h1>Screen Reader AI</h1>
         </div>
         
         <div class='card'>
-            <div class='card-title'>📝 Extracted Text</div>
+            <div class='card-title'>Extracted text</div>
             <div class='extracted-text'>{EscapeHtml(extractedText)}</div>
             {confidenceBar}
         </div>
         
         <div class='card'>
-            <div class='card-title'>💡 AI Analysis</div>
+            <div class='card-title'>AI analysis</div>
             <div class='ai-response'>{EscapeHtml(aiResponse)}</div>
         </div>
         

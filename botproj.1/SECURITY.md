@@ -1,234 +1,85 @@
-# 🔒 Security & Privacy Guide
+# Security and privacy
 
-## Overview
+How the AI Screen Reader handles data and third-party services.
 
-This document outlines the security and privacy considerations when using the AI Screen Reader Chatbot.
-
-## Data Flow
+## Data flow
 
 ```
-Your Screen → Screenshot (temp file) → OCR Text Extraction → AI API → Response
-     ↓
-Local Temp Storage (1 day) → Auto-deleted
+Your screen → Screenshot (temp file) → OCR text → AI API → Response
+                    ↓
+         Local temp storage (~1 day) → Auto-deleted
 ```
 
-## What Data Leaves Your Computer?
+## What leaves your machine
 
-### Sent to AI Providers (OpenAI/Anthropic):
-- ✅ **Text extracted from your screenshots** - The OCR text is sent to generate AI responses
-- ✅ **Your custom questions** - Any queries you type
-- ✅ **Conversation history** - Previous messages in the current session
+**Sent to OpenAI / Anthropic**
 
-### NOT Sent:
-- ❌ **Raw screenshot images** - Images stay on your local machine only
-- ❌ **Metadata** - No device info, location, or system details
-- ❌ **File paths** - Only the text content is transmitted
+- Text from OCR (CLI) or text you select in the browser
+- Questions you type
+- Conversation history for the current session
 
-## Local Storage
+**Not sent**
 
-### Temporary Files
-- **Location**: `~/Library/Caches/TemporaryItems/ScreenReaderBot/` (macOS)
-- **Type**: PNG screenshots
-- **Encryption**: Not encrypted (standard temp files)
-- **Retention**: Auto-deleted after 1 day
-- **Manual Cleanup**: Use `cleanup` command anytime
+- Raw screenshot images (CLI path: local only)
+- Device metadata or location
+- File paths (only text content is transmitted)
 
-### No Persistent Storage
-- ✅ Conversation history exists only in memory
-- ✅ Cleared completely when you exit the app
-- ✅ No logs written to disk
-- ✅ No text content saved anywhere
+## Local storage
 
-## API Key Security
+- **Temp screenshots (macOS):** e.g. under `~/Library/Caches/TemporaryItems/ScreenReaderBot/` as PNGs; not encrypted; auto-deleted after about one day; `cleanup` clears old files.
+- **Conversation:** In memory; cleared when the app exits. No persistent chat logs in the default design.
 
-### ✅ Best Practice: User Secrets (Recommended)
-```bash
-dotnet user-secrets set "ApiSettings:ApiKey" "your-key"
-```
-- Stored encrypted outside project directory
-- Never committed to version control
-- Separate from application code
+## API keys
 
-### ⚠️ Alternative: appsettings.json
-- Convenient but less secure
-- File is in `.gitignore` (not committed)
-- Still visible as plain text on your filesystem
+- **Preferred:** `dotnet user-secrets set "ApiSettings:ApiKey" "..."` — stored outside the repo.
+- **appsettings.json:** Convenient; keep out of git; plain text on disk.
+- **Environment:** `ApiSettings__ApiKey` — good for servers; session may end when the shell closes.
 
-### ✅ Alternative: Environment Variables
-```bash
-export ApiSettings__ApiKey="your-key"
-```
-- Secure for temporary use
-- Good for server deployments
-- Not persisted after terminal closes
+## Third-party policies
 
-## Third-Party Services
+- **OpenAI:** https://openai.com/policies/privacy-policy  
+- **Anthropic:** https://www.anthropic.com/legal/privacy  
 
-### OpenAI
-- **What they receive**: Text extracted from your screen, your questions
-- **Privacy Policy**: https://openai.com/policies/privacy-policy
-- **Data retention**: Subject to their policies
-- **Use**: Training models (can be opted out via API settings)
+Retention and training rules are governed by each provider and your account settings.
 
-### Anthropic
-- **What they receive**: Text extracted from your screen, your questions
-- **Privacy Policy**: https://www.anthropic.com/legal/privacy
-- **Data retention**: Subject to their policies
-- **Use**: Generally not used for training
+## Risks
 
-## Risks to Consider
+**High**
 
-### 🔴 High Risk Scenarios
-1. **Capturing sensitive information**
-   - Banking details, passwords, personal documents
-   - This data will be sent to AI providers
-   - **Recommendation**: Don't capture sensitive screens
+- Capturing banking, passwords, NDAs, or PHI sends that text to the AI provider. Do not capture sensitive screens.
 
-2. **Proprietary/confidential content**
-   - Work documents under NDA, trade secrets
-   - Legal agreements, unreleased information
-   - **Recommendation**: Use only on public/non-sensitive content
+**Medium**
 
-3. **Personal identifiable information (PII)**
-   - Names, addresses, ID numbers, health records
-   - **Recommendation**: Avoid capturing PII
+- Temp files exist briefly on disk; other privileged local processes could read them.
+- API key in `appsettings.json` is readable on the filesystem.
 
-### 🟡 Medium Risk
-1. **Temporary screenshot exposure**
-   - Files briefly exist in temp folder
-   - Could be accessed by other apps/users with permissions
-   - **Mitigation**: Auto-cleanup, user permissions
+**Lower**
 
-2. **API key exposure**
-   - If using appsettings.json, key is in plain text
-   - **Mitigation**: Use User Secrets instead
+- Traffic to APIs uses HTTPS.
 
-### 🟢 Low Risk
-1. **Network interception**
-   - HTTPS encryption protects data in transit
-   - Modern TLS standards
+## Practices
 
-2. **Memory dumping**
-   - Text exists briefly in RAM
-   - Requires local system access
-   - Cleared on app exit
+**Do:** User Secrets for keys; capture only what you need; use region mode when possible; demo mode (no key) when you must not call an API; keep OS updated.
 
-## Security Best Practices
+**Don't:** Capture credentials or regulated data; commit real keys; assume enterprise compliance without review.
 
-### ✅ DO:
-- ✓ Use User Secrets for API keys
-- ✓ Grant Screen Recording permission only to trusted apps
-- ✓ Review what's on screen before capturing
-- ✓ Run `cleanup` command regularly
-- ✓ Use demo mode (no API) for highly sensitive content
-- ✓ Keep your operating system updated
-- ✓ Use the `region` command to capture only what you need
+## Compliance note
 
-### ❌ DON'T:
-- ✗ Capture screens with passwords, credit cards, or sensitive data
-- ✗ Store API keys in appsettings.json for shared/public projects
-- ✗ Run on untrusted networks without VPN
-- ✗ Capture confidential work documents
-- ✗ Share screenshots folder with others
-- ✗ Leave the app running unattended
+Not HIPAA- or SOC2-certified. EU users: data may go to US-based AI providers—assess GDPR obligations. For work use, follow employer policy.
 
-## Compliance Considerations
+## If you captured something sensitive
 
-### GDPR (European Users)
-- You are the data controller when using this app
-- Screen content sent to US-based services (OpenAI/Anthropic)
-- May not be suitable for processing EU citizen data
-
-### HIPAA (Healthcare)
-- NOT HIPAA compliant
-- Do not use with protected health information (PHI)
-
-### SOC 2 / Enterprise
-- Not audited for enterprise compliance
-- Evaluate against your organization's policies
-
-## Enhanced Security Options
-
-### Want More Privacy?
-
-1. **Local-only OCR Mode**
-   - Text extraction happens locally (already implemented)
-   - Skip AI analysis for sensitive content
-   - Use demo mode (no API key)
-
-2. **Self-hosted AI**
-   - Could modify to use local LLMs (Llama, GPT4All)
-   - All processing stays on your machine
-   - Requires additional setup
-
-3. **Immediate Cleanup**
-   - Modify auto-cleanup to delete immediately after processing
-   - No persistent screenshot storage
-
-4. **Encryption**
-   - Could add screenshot encryption at rest
-   - Requires additional implementation
-
-## Audit Trail
-
-The application currently:
-- ❌ Does NOT log your activities
-- ❌ Does NOT track usage
-- ❌ Does NOT send telemetry
-- ✅ Operates completely transparently
-
-## Incident Response
-
-### If You Accidentally Captured Sensitive Data:
-
-1. **Immediately close the app** (conversation history is deleted)
-2. **Clear temp folder**:
-   ```bash
-   rm -rf ~/Library/Caches/TemporaryItems/ScreenReaderBot/
-   ```
-3. **Rotate exposed credentials** (passwords, API keys, etc.)
-4. **Contact AI provider** to request data deletion if needed
-   - OpenAI: https://help.openai.com/
-   - Anthropic: support@anthropic.com
-
-## Regular Security Checklist
-
-- [ ] Using User Secrets for API keys
-- [ ] Screen Recording permission granted only to necessary apps
-- [ ] Review macOS Security & Privacy settings
-- [ ] Temp folder cleaned regularly
-- [ ] Only capturing non-sensitive content
-- [ ] API keys not committed to git
-- [ ] Understanding what data is sent to AI providers
-
-## Questions?
-
-**Q: Can I use this offline?**  
-A: OCR works offline. AI responses require internet connection (or demo mode).
-
-**Q: Are screenshots end-to-end encrypted?**  
-A: No, they're local temp files. Text sent to AI is encrypted in transit (HTTPS).
-
-**Q: Can I delete my data from OpenAI/Anthropic?**  
-A: Contact their support. Subject to their policies.
-
-**Q: Is this safe for work?**  
-A: Depends on your organization's policies. Check with IT/Security team.
-
-**Q: Who can see my screenshots?**  
-A: Only local users with system access. Not shared unless you explicitly send them.
+1. Quit the app (clears in-memory history).  
+2. Delete temp screenshots: `rm -rf ~/Library/Caches/TemporaryItems/ScreenReaderBot/`  
+3. Rotate any exposed secrets.  
+4. Contact the AI provider about deletion if required.
 
 ## Disclaimer
 
-This tool is provided as-is for personal use. Users are responsible for:
-- Complying with applicable laws and regulations
-- Understanding risks of sending data to third parties
-- Not capturing or processing protected/sensitive information
-- Reviewing and accepting AI provider terms of service
+Use at your own risk. You are responsible for applicable laws, provider terms, and not processing restricted data.
 
-**When in doubt, don't capture it.**
+**When in doubt, do not capture it.**
 
 ---
 
-*Last Updated: October 2025*
-
+Last updated: October 2025

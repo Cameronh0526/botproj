@@ -56,17 +56,17 @@ public class ScreenCaptureService
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
             // macOS: Interactive selection mode (-i flag)
-            Console.WriteLine("🖱️  Please select the region on your screen...");
+            Console.WriteLine("Please select the region on your screen...");
             await ExecuteCommandAsync($"screencapture -i \"{imagePath}\"");
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            Console.WriteLine("⚠️  Region selection not yet implemented for Windows. Capturing full screen instead.");
+            Console.WriteLine("Region selection not yet implemented for Windows. Capturing full screen instead.");
             CaptureScreenWindows(imagePath);
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            Console.WriteLine("🖱️  Please select the region on your screen...");
+            Console.WriteLine("Please select the region on your screen...");
             await ExecuteCommandAsync($"scrot -s \"{imagePath}\"");
         }
 
@@ -83,17 +83,17 @@ public class ScreenCaptureService
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
             // macOS: Window selection mode (-w flag) with interactive selection (-i)
-            Console.WriteLine("🖱️  Click on the window you want to capture...");
+            Console.WriteLine("Click on the window you want to capture...");
             await ExecuteCommandAsync($"screencapture -w -i \"{imagePath}\"");
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            Console.WriteLine("⚠️  Window selection not yet implemented for Windows. Capturing full screen instead.");
+            Console.WriteLine("Window selection not yet implemented for Windows. Capturing full screen instead.");
             CaptureScreenWindows(imagePath);
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            Console.WriteLine("🖱️  Click on the window you want to capture...");
+            Console.WriteLine("Click on the window you want to capture...");
             await ExecuteCommandAsync($"import \"{imagePath}\"");
         }
 

@@ -13,13 +13,13 @@ chrome.commands.onCommand.addListener(async (command) => {
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: 'analyzeSelection',
-    title: 'Analyze with AI 🤖',
+    title: 'Analyze with AI',
     contexts: ['selection']
   });
   
   chrome.contextMenus.create({
     id: 'askQuestion',
-    title: 'Ask Question about Selection 💬',
+    title: 'Ask question about selection',
     contexts: ['selection']
   });
 });

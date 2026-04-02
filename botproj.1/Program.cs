@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using ScreenReaderBot;
 
 // Check if user wants web mode
@@ -28,20 +28,20 @@ var chatbot = new AiChatbotService(apiKey, provider, model);
 // Display welcome message
 Console.Clear();
 Console.WriteLine("╔════════════════════════════════════════════════════════╗");
-Console.WriteLine("║        🤖 AI Screen Reader Chatbot 🖥️                ║");
+Console.WriteLine("║        AI Screen Reader Chatbot                      ║");
 Console.WriteLine("╚════════════════════════════════════════════════════════╝");
 Console.WriteLine();
 
 // Initialize OCR
 try
 {
-    Console.WriteLine("🔧 Initializing OCR engine...");
+    Console.WriteLine("Initializing OCR engine...");
     await ocrService.InitializeAsync();
-    Console.WriteLine("✅ OCR engine ready!");
+    Console.WriteLine("OCR engine ready.");
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"❌ OCR initialization failed: {ex.Message}");
+    Console.WriteLine($"OCR initialization failed: {ex.Message}");
     Console.WriteLine("Press any key to exit...");
     Console.ReadKey();
     return;
@@ -50,14 +50,14 @@ catch (Exception ex)
 Console.WriteLine();
 if (string.IsNullOrWhiteSpace(apiKey) || apiKey == "your-api-key-here")
 {
-    Console.WriteLine("⚠️  No API key configured. Running in DEMO mode.");
+    Console.WriteLine("No API key configured. Running in DEMO mode.");
     Console.WriteLine("   Configure ApiKey in appsettings.json for AI responses.");
 }
 else
 {
     var modelInfo = model ?? (provider == "anthropic" ? "claude-3-5-sonnet-20241022" : "gpt-4o");
-    Console.WriteLine($"✅ AI Provider: {provider.ToUpper()}");
-    Console.WriteLine($"✅ Model: {modelInfo}");
+    Console.WriteLine($"AI Provider: {provider.ToUpper()}");
+    Console.WriteLine($"Model: {modelInfo}");
 }
 
 Console.WriteLine();
@@ -68,7 +68,7 @@ var running = true;
 while (running)
 {
     Console.WriteLine();
-    Console.Write("💬 > ");
+    Console.Write("> ");
     var input = Console.ReadLine()?.Trim().ToLower();
 
     if (string.IsNullOrWhiteSpace(input))
@@ -105,33 +105,33 @@ while (running)
 
             case "clear":
                 chatbot.ClearHistory();
-                Console.WriteLine("✅ Conversation history cleared.");
+                Console.WriteLine("Conversation history cleared.");
                 break;
 
             case "history":
-                Console.WriteLine($"📜 Conversation history: {chatbot.GetHistoryCount()} messages");
+                Console.WriteLine($"Conversation history: {chatbot.GetHistoryCount()} messages");
                 break;
 
             case "cleanup":
                 screenCapture.CleanupOldScreenshots();
-                Console.WriteLine("✅ Old screenshots cleaned up.");
+                Console.WriteLine("Old screenshots cleaned up.");
                 break;
 
             case "exit":
             case "quit":
             case "x":
                 running = false;
-                Console.WriteLine("👋 Goodbye!");
+                Console.WriteLine("Goodbye.");
                 break;
 
             default:
-                Console.WriteLine($"❓ Unknown command: '{input}'. Type 'help' for available commands.");
+                Console.WriteLine($"Unknown command: '{input}'. Type 'help' for available commands.");
                 break;
         }
     }
     catch (Exception ex)
     {
-        Console.WriteLine($"❌ Error: {ex.Message}");
+        Console.WriteLine($"Error: {ex.Message}");
     }
 }
 
@@ -160,7 +160,7 @@ async Task CaptureAndAnalyze(
     CaptureMode mode)
 {
     Console.WriteLine();
-    Console.WriteLine($"📸 Capturing {mode}...");
+    Console.WriteLine($"Capturing {mode}...");
 
     string imagePath = mode switch
     {
@@ -170,31 +170,31 @@ async Task CaptureAndAnalyze(
         _ => throw new ArgumentException("Invalid capture mode")
     };
 
-    Console.WriteLine($"✅ Screenshot saved: {imagePath}");
-    Console.WriteLine("🔍 Extracting text from image...");
+    Console.WriteLine($"Screenshot saved: {imagePath}");
+    Console.WriteLine("Extracting text from image...");
 
     var extractedText = ocr.ExtractTextFromImage(imagePath);
 
     if (string.IsNullOrWhiteSpace(extractedText))
     {
-        Console.WriteLine("⚠️  No text found in the image.");
+        Console.WriteLine("No text found in the image.");
         return;
     }
 
-    Console.WriteLine($"✅ Extracted {extractedText.Length} characters");
+    Console.WriteLine($"Extracted {extractedText.Length} characters");
     Console.WriteLine();
-    Console.WriteLine("📝 Extracted Text Preview:");
+    Console.WriteLine("Extracted text preview:");
     Console.WriteLine("─────────────────────────────────────────");
     var preview = extractedText.Length > 500 ? extractedText.Substring(0, 500) + "..." : extractedText;
     Console.WriteLine(preview);
     Console.WriteLine("─────────────────────────────────────────");
     Console.WriteLine();
-    Console.WriteLine("🤖 Getting AI response...");
+    Console.WriteLine("Getting AI response...");
 
     var response = await bot.GetResponseAsync(extractedText);
 
     Console.WriteLine();
-    Console.WriteLine("💡 AI Response:");
+    Console.WriteLine("AI response:");
     Console.WriteLine("═════════════════════════════════════════");
     Console.WriteLine(response);
     Console.WriteLine("═════════════════════════════════════════");
@@ -206,17 +206,17 @@ async Task QueryWithScreenCapture(
     AiChatbotService bot)
 {
     Console.WriteLine();
-    Console.Write("❓ Enter your question: ");
+    Console.Write("Enter your question: ");
     var query = Console.ReadLine();
 
     if (string.IsNullOrWhiteSpace(query))
     {
-        Console.WriteLine("⚠️  No question provided.");
+        Console.WriteLine("No question provided.");
         return;
     }
 
     Console.WriteLine();
-    Console.WriteLine("📸 Choose capture mode:");
+    Console.WriteLine("Choose capture mode:");
     Console.WriteLine("  1. Full screen");
     Console.WriteLine("  2. Select region");
     Console.WriteLine("  3. Select window");
@@ -232,7 +232,7 @@ async Task QueryWithScreenCapture(
     };
 
     Console.WriteLine();
-    Console.WriteLine($"📸 Capturing {mode}...");
+    Console.WriteLine($"Capturing {mode}...");
 
     string imagePath = mode switch
     {
@@ -242,24 +242,24 @@ async Task QueryWithScreenCapture(
         _ => throw new ArgumentException("Invalid capture mode")
     };
 
-    Console.WriteLine($"✅ Screenshot saved: {imagePath}");
-    Console.WriteLine("🔍 Extracting text from image...");
+    Console.WriteLine($"Screenshot saved: {imagePath}");
+    Console.WriteLine("Extracting text from image...");
 
     var extractedText = ocr.ExtractTextFromImage(imagePath);
 
     if (string.IsNullOrWhiteSpace(extractedText))
     {
-        Console.WriteLine("⚠️  No text found in the image.");
+        Console.WriteLine("No text found in the image.");
         return;
     }
 
-    Console.WriteLine($"✅ Extracted {extractedText.Length} characters");
-    Console.WriteLine("🤖 Getting AI response...");
+    Console.WriteLine($"Extracted {extractedText.Length} characters");
+    Console.WriteLine("Getting AI response...");
 
     var response = await bot.GetResponseAsync(extractedText, query);
 
     Console.WriteLine();
-    Console.WriteLine("💡 AI Response:");
+    Console.WriteLine("AI response:");
     Console.WriteLine("═════════════════════════════════════════");
     Console.WriteLine(response);
     Console.WriteLine("═════════════════════════════════════════");

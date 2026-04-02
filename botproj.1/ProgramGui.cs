@@ -124,11 +124,11 @@ public class ProgramGui
     {
         var hasApiKey = !string.IsNullOrWhiteSpace(_apiKey) && _apiKey != "your-api-key-here";
         var modeInfo = hasApiKey 
-            ? $"✅ AI Provider: {_provider.ToUpper()}" 
-            : "⚠️ Demo Mode (No API key configured)";
+            ? $"AI Provider: {_provider.ToUpper()}" 
+            : "Demo mode (no API key configured)";
 
         await _overlay.ShowNotificationAsync(
-            "🤖 Screen Reader Bot",
+            "Screen Reader Bot",
             "Application started successfully!",
             modeInfo
         );

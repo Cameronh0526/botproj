@@ -94,7 +94,7 @@ public class OcrService : IDisposable
 
             if (confidence > 0)
             {
-                Console.WriteLine($"📊 OCR Confidence: {confidence:P0}");
+                Console.WriteLine($"OCR confidence: {confidence:P0}");
             }
 
             return recognizedText.Trim();

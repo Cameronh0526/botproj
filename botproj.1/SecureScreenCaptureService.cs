@@ -57,11 +57,11 @@ public class SecureScreenCaptureService : ScreenCaptureService
             // Finally delete the file
             File.Delete(filePath);
             
-            Console.WriteLine($"🔒 Securely deleted: {Path.GetFileName(filePath)}");
+            Console.WriteLine($"Securely deleted: {Path.GetFileName(filePath)}");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"⚠️  Could not securely delete {filePath}: {ex.Message}");
+            Console.WriteLine($"Could not securely delete {filePath}: {ex.Message}");
             // Fallback to normal deletion
             try { File.Delete(filePath); } catch { }
         }
@@ -78,7 +78,7 @@ public class SecureScreenCaptureService : ScreenCaptureService
             _capturedFiles.Remove(file);
         }
         
-        Console.WriteLine("✅ All screenshots securely deleted.");
+        Console.WriteLine("All screenshots securely deleted.");
     }
 
     /// <summary>
@@ -90,7 +90,7 @@ public class SecureScreenCaptureService : ScreenCaptureService
 
         if (_immediateCleanup)
         {
-            Console.WriteLine("🔒 Immediate cleanup enabled - file will be deleted after OCR");
+            Console.WriteLine("Immediate cleanup enabled - file will be deleted after OCR");
         }
     }
 
@@ -112,14 +112,14 @@ public class SecureScreenCaptureService : ScreenCaptureService
     public bool ShowPrivacyWarning()
     {
         Console.WriteLine();
-        Console.WriteLine("⚠️  PRIVACY WARNING ⚠️");
+        Console.WriteLine("*** PRIVACY WARNING ***");
         Console.WriteLine("═══════════════════════════════════════════════════");
         Console.WriteLine("The captured screen content will be:");
         Console.WriteLine("  • Extracted as text using local OCR");
         Console.WriteLine("  • Sent to your configured AI provider");
         Console.WriteLine("  • Subject to the AI provider's privacy policy");
         Console.WriteLine();
-        Console.WriteLine("❌ DO NOT capture:");
+        Console.WriteLine("Do NOT capture:");
         Console.WriteLine("  • Passwords, credit cards, or banking info");
         Console.WriteLine("  • Confidential documents or trade secrets");
         Console.WriteLine("  • Personal health information (PHI)");
@@ -137,9 +137,9 @@ public class SecureScreenCaptureService : ScreenCaptureService
     /// </summary>
     public void ShowCapturesSummary()
     {
-        Console.WriteLine($"📊 Active screenshots: {_capturedFiles.Count}");
-        Console.WriteLine($"🔒 Immediate cleanup: {(_immediateCleanup ? "Enabled" : "Disabled")}");
-        Console.WriteLine($"🔐 Encryption: {(_encryptScreenshots ? "Enabled" : "Disabled")}");
+        Console.WriteLine($"Active screenshots: {_capturedFiles.Count}");
+        Console.WriteLine($"Immediate cleanup: {(_immediateCleanup ? "Enabled" : "Disabled")}");
+        Console.WriteLine($"Encryption: {(_encryptScreenshots ? "Enabled" : "Disabled")}");
     }
 
     /// <summary>
@@ -148,7 +148,7 @@ public class SecureScreenCaptureService : ScreenCaptureService
     public string GenerateSecurityReport()
     {
         var report = new System.Text.StringBuilder();
-        report.AppendLine("🔒 Security Report");
+        report.AppendLine("Security report");
         report.AppendLine($"Generated: {DateTime.Now}");
         report.AppendLine();
         report.AppendLine($"Active Screenshots: {_capturedFiles.Count}");

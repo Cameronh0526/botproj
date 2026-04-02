@@ -143,10 +143,10 @@ RunLoop.main.run()
     {
         return new Dictionary<string, string>
         {
-            { "⌘⇧C", "Capture full screen" },
-            { "⌘⇧R", "Capture region (highlight)" },
-            { "⌘⇧W", "Capture window" },
-            { "⌘⇧Q", "Ask question" }
+            { "Cmd+Shift+C", "Capture full screen" },
+            { "Cmd+Shift+R", "Capture region (highlight)" },
+            { "Cmd+Shift+W", "Capture window" },
+            { "Cmd+Shift+Q", "Ask question" }
         };
     }
 }

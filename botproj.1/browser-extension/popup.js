@@ -123,10 +123,10 @@ window.addEventListener('load', async () => {
     });
     
     if (response.ok) {
-      showStatus('✅ Server connected', 'success');
+      showStatus('Server connected', 'success');
     }
   } catch (error) {
-    showStatus('⚠️ Server not running - Start with: dotnet run --urls=http://localhost:5000', 'error');
+    showStatus('Server not running - start with: dotnet run --urls=http://localhost:5000', 'error');
   }
 });
 

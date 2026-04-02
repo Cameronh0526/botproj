@@ -52,17 +52,17 @@ function showResultsOverlay(data) {
     <div class="ai-overlay-backdrop"></div>
     <div class="ai-overlay-content">
       <div class="ai-overlay-header">
-        <h2>🤖 AI Analysis</h2>
-        <button class="ai-overlay-close">✕</button>
+        <h2>AI Analysis</h2>
+        <button class="ai-overlay-close" aria-label="Close">X</button>
       </div>
       <div class="ai-overlay-body">
         <div class="ai-section">
-          <h3>📝 Extracted Text</h3>
+          <h3>Extracted text</h3>
           <div class="ai-text">${escapeHtml(data.extractedText || data.text)}</div>
         </div>
         ${data.aiResponse ? `
           <div class="ai-section ai-response">
-            <h3>💡 AI Insights</h3>
+            <h3>AI insights</h3>
             <div class="ai-text">${escapeHtml(data.aiResponse)}</div>
           </div>
         ` : ''}
@@ -142,7 +142,7 @@ function showLoadingIndicator() {
   loading.innerHTML = `
     <div class="ai-loading-content">
       <div class="ai-loading-spinner"></div>
-      <div class="ai-loading-text">🤖 AI is analyzing...</div>
+      <div class="ai-loading-text">Analyzing...</div>
     </div>
   `;
   
@@ -169,14 +169,13 @@ function showSelectionHint() {
   
   // Detect OS for correct keyboard hint
   const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-  const shortcut = isMac ? '⌘.' : 'Ctrl+.';
+  const shortcut = isMac ? 'Cmd+.' : 'Ctrl+.';
   
   // Create hint
   const hint = document.createElement('div');
   hint.id = 'ai-selection-hint';
   hint.innerHTML = `
     <div class="ai-hint-content">
-      <span class="ai-hint-icon">🤖</span>
       <span class="ai-hint-text">Press <kbd>${shortcut}</kbd> or right-click</span>
     </div>
   `;

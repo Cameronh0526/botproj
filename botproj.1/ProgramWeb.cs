@@ -17,7 +17,7 @@ public class ProgramWeb
         // Display welcome message
         Console.Clear();
         Console.WriteLine("╔════════════════════════════════════════════════════════╗");
-        Console.WriteLine("║     🤖 AI Screen Reader - Web Mode 🌐                ║");
+        Console.WriteLine("║     AI Screen Reader - Web Mode                      ║");
         Console.WriteLine("╚════════════════════════════════════════════════════════╝");
         Console.WriteLine();
 
@@ -27,7 +27,7 @@ public class ProgramWeb
 
         if (string.IsNullOrWhiteSpace(apiKey) || apiKey == "your-api-key-here")
         {
-            Console.WriteLine("⚠️  No API key configured. Running in DEMO mode.");
+            Console.WriteLine("No API key configured. Running in DEMO mode.");
             Console.WriteLine("   Configure ApiKey for AI responses.");
         }
         else
@@ -35,16 +35,16 @@ public class ProgramWeb
             var modelInfo = (model == "auto" || string.IsNullOrWhiteSpace(model)) 
                 ? (provider == "anthropic" ? "claude-3-5-sonnet-20241022" : "gpt-4o")
                 : model;
-            Console.WriteLine($"✅ AI Provider: {provider.ToUpper()}");
-            Console.WriteLine($"✅ Model: {modelInfo}");
+            Console.WriteLine($"AI Provider: {provider.ToUpper()}");
+            Console.WriteLine($"Model: {modelInfo}");
         }
 
         Console.WriteLine();
-        Console.WriteLine("📋 Next Steps:");
+        Console.WriteLine("Next steps:");
         Console.WriteLine("   1. Install the browser extension from: browser-extension/");
         Console.WriteLine("   2. Visit any webpage");
         Console.WriteLine("   3. Select text and right-click → 'Analyze with AI'");
-        Console.WriteLine("   4. Or use keyboard shortcut: ⌘⇧S");
+        Console.WriteLine("   4. Or use the extension keyboard shortcut (see manifest)");
         Console.WriteLine();
         Console.WriteLine("Press Ctrl+C to stop the server");
         Console.WriteLine("═══════════════════════════════════════════════════════");
@@ -59,7 +59,7 @@ public class ProgramWeb
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"❌ Error starting server: {ex.Message}");
+            Console.WriteLine($"Error starting server: {ex.Message}");
         }
         finally
         {

@@ -49,7 +49,7 @@ public class AiChatbotService
         // Check if we have a valid API key before attempting API call
         if (!HasApiKey())
         {
-            Console.WriteLine("⚠️  No API key available, returning demo response");
+            Console.WriteLine("No API key available, returning demo response");
             return await GetMockResponseAsync(screenText, userQuery);
         }
 
@@ -71,7 +71,7 @@ public class AiChatbotService
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"⚠️  API Error: {ex.Message}");
+            Console.WriteLine($"API Error: {ex.Message}");
             response = await GetMockResponseAsync(screenText, userQuery);
         }
 
@@ -180,7 +180,7 @@ public class AiChatbotService
 
         var response = $@"[DEMO MODE - No API key configured]
 
-📊 Screen Content Analysis:
+Screen content analysis:
 • Text Length: {screenText.Length} characters
 • Word Count: {wordCount} words
 • Lines: {lineCount}

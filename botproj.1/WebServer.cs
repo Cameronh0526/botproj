@@ -97,7 +97,7 @@ public class WebServer
                 
                 if (!hasApiKey)
                 {
-                    Console.WriteLine("⚠️  WARNING: No API key found on request. Checking configuration...");
+                    Console.WriteLine("WARNING: No API key found on request. Checking configuration...");
                     var apiKey = GetApiKey();
                     Console.WriteLine($"   API Key status: {(string.IsNullOrWhiteSpace(apiKey) ? "NULL/EMPTY" : "FOUND")}");
                 }
@@ -128,7 +128,7 @@ public class WebServer
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"❌ Error in /api/analyze: {ex.Message}");
+                Console.WriteLine($"Error in /api/analyze: {ex.Message}");
                 Console.WriteLine($"   Stack trace: {ex.StackTrace}");
                 return Results.Problem(
                     detail: ex.Message,
@@ -138,8 +138,8 @@ public class WebServer
             }
         });
 
-        Console.WriteLine($"🌐 Web server starting at {url}");
-        Console.WriteLine($"🔌 Browser extension can now connect!");
+        Console.WriteLine($"Web server starting at {url}");
+        Console.WriteLine("Browser extension can connect to this URL.");
         Console.WriteLine();
 
         await _app.RunAsync(url);
